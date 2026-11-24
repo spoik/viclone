@@ -1,17 +1,33 @@
 #include <stdio.h>
-#include <signal.h>
 #include <unistd.h>
+#include <termios.h>
 
-void sigint_handler(int sig) {
-	_exit(0);
+static struct termios oldtio;
+
+void config_terminal() {
+	tcgetattr(STDIN_FILENO, &oldtio);
+
+	struct termios raw = oldtio;
+	raw.c_lflag &= ~(ICANON | ECHO | ISIG);
+	raw.c_cc[VMIN] = 1;
+	raw.c_cc[VTIME] = 0;
+
+	tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
 }
 
 int main() {
-	signal(SIGINT, sigint_handler);
+	config_terminal();
 
 	printf("Hello World\n");
 
-	while (1);
+	char c;
+	while (read(STDIN_FILENO, &c, 1) == 1) {
+		// if ctl + c
+		if (c == 3) break;
+	}
+
+	// Rest terminal configuration.
+	tcsetattr(STDIN_FILENO, TCSAFLUSH, &oldtio);
 
 	return 0;
 }
