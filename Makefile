@@ -1,11 +1,12 @@
-viclone: main.c libterminal.a
-	gcc main.c -L. -lterminal -o viclone
+build/viclone: src/main.c build/libterminal.a
+	gcc src/main.c -Lbuild -lterminal -o build/viclone
 
-libterminal.a: terminal.o
-	ar rcs libterminal.a terminal.o
+build/libterminal.a: build/terminal.o
+	ar rcs build/libterminal.a build/terminal.o
 
-terminal.o: terminal.c terminal.h
-	gcc -c terminal.c -o terminal.o
+build/terminal.o: src/terminal.c src/terminal.h
+	mkdir build
+	gcc -c src/terminal.c -o build/terminal.o
 
 clean:
-	rm viclone *.o *.a
+	rm -rf build
