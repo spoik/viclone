@@ -1,10 +1,6 @@
 #include <unistd.h>
 #include "terminal.h"
 
-ssize_t write_stdin(const void *buffer, size_t size) {
-	return write(STDIN_FILENO, buffer, size);
-}
-
 void read_and_render(void) {
 	reset_terminal_view();
 	
@@ -28,7 +24,7 @@ void read_and_render(void) {
 		}
 
 		reset_terminal_view();
-		write_stdin(&buffer, position);
+		write(STDIN_FILENO, &buffer, position);
 	}
 }
 
