@@ -3,12 +3,12 @@
 #include "terminal.h"
 
 #define MODE_COMMAND 0
-#define MODE_INSERT 1
+#define MODE_REPLACE 1
 
 int parse_command(char* character, int* cursor_position) {
 	switch (*character) {
 		case 'i':
-			return MODE_INSERT;
+			return MODE_REPLACE;
 		case 'h':
 			*cursor_position = *cursor_position - 1;
 			break;
@@ -26,11 +26,12 @@ void read_and_render(void) {
 	char c;
 	char buffer[100];
 	int cursor_position = 0;
+	int cursor_position_length;
 	int length = 0;
 	int mode = MODE_COMMAND;
 
 	while (read(STDIN_FILENO, &c, 1) == 1) {
-		// if ctl + c
+		// ctl + c
 		if (c == 3) break;
 
 		if (mode == MODE_COMMAND) {
@@ -57,7 +58,7 @@ void read_and_render(void) {
 		}
 
 		// position cursor
-		int cursor_position_length = sprintf(buffer + length, "\x1b[%dG", cursor_position+ 1);
+		cursor_position_length = sprintf(buffer + length, "\x1b[%dG", cursor_position+ 1);
 
 		reset_terminal_view();
 		write(STDIN_FILENO, &buffer, length + cursor_position_length);
