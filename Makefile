@@ -5,7 +5,7 @@ build/libterminal.a: build/terminal.o
 	ar rcs build/libterminal.a build/terminal.o
 
 build/terminal.o: src/terminal.c src/terminal.h
-	mkdir build
+	mkdir -p build
 	gcc -c src/terminal.c -o build/terminal.o
 
 clean:
