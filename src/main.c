@@ -7,14 +7,14 @@
 
 int parse_command(char *character, int *cursor_position) {
     switch (*character) {
-    case 'i':
-        return MODE_REPLACE;
-    case 'h':
-        *cursor_position = *cursor_position - 1;
-        break;
-    case 'l':
-        *cursor_position = *cursor_position + 1;
-        break;
+        case 'i':
+            return MODE_REPLACE;
+        case 'h':
+            *cursor_position = *cursor_position - 1;
+            break;
+        case 'l':
+            *cursor_position = *cursor_position + 1;
+            break;
     }
 
     return MODE_COMMAND;
