@@ -4,15 +4,20 @@
 #define MODE_COMMAND 0
 #define MODE_REPLACE 1
 
+struct CusorPosition {
+    int row;
+    int column;
+};
+
 struct Buffer {
-    char contents[100];
     int length;
+    char contents[100];
 };
 
 struct Editor {
-    struct Buffer buffer;
-    int cursor_position;
     int mode;
+    struct CusorPosition cursor_position;
+    struct Buffer buffer;
 };
 
 void editor_command(struct Editor *editor, char *character);
