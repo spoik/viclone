@@ -12,8 +12,7 @@ struct Editor {
     int length;
 };
 
-// Returns the mode the should be changed to.
-void parse_command(struct Editor *editor, char *character) {
+void editor_command(struct Editor *editor, char *character) {
     switch (*character) {
         case 'i':
             editor->mode = MODE_REPLACE;
@@ -27,8 +26,7 @@ void parse_command(struct Editor *editor, char *character) {
     }
 }
 
-// Returns the mode the should be changed to.
-void parse_replace(struct Editor *editor, char *character) {
+void editor_replace(struct Editor *editor, char *character) {
     // Escape
     if (*character == 27) {
         editor->mode = MODE_COMMAND;
@@ -66,9 +64,9 @@ void read_and_render(void) {
             break;
 
         if (editor.mode == MODE_COMMAND) {
-            parse_command(&editor, &c);
+            editor_command(&editor, &c);
         } else {
-            parse_replace(&editor, &c);
+            editor_replace(&editor, &c);
         }
 
         // position cursor
