@@ -13,10 +13,11 @@ struct Editor {
 };
 
 // Returns the mode the should be changed to.
-int parse_command(char *character, struct Editor *editor) {
+void parse_command(struct Editor *editor, char *character) {
     switch (*character) {
         case 'i':
-            return MODE_REPLACE;
+            editor->mode = MODE_REPLACE;
+            return;
         case 'h':
             editor->cursor_position--;
             break;
@@ -24,15 +25,14 @@ int parse_command(char *character, struct Editor *editor) {
             editor->cursor_position++;
             break;
     }
-
-    return MODE_COMMAND;
 }
 
 // Returns the mode the should be changed to.
-int parse_replace(char *character, struct Editor *editor) {
+void parse_replace(struct Editor *editor, char *character) {
     // Escape
     if (*character == 27) {
-        return MODE_COMMAND;
+        editor->mode = MODE_COMMAND;
+        return;
     }
     // Backaspace
     else if (*character == 127) {
@@ -51,8 +51,6 @@ int parse_replace(char *character, struct Editor *editor) {
         if (editor->cursor_position >= editor->length)
             editor->length++;
     }
-
-    return MODE_REPLACE;
 }
 
 void read_and_render(void) {
@@ -68,9 +66,9 @@ void read_and_render(void) {
             break;
 
         if (editor.mode == MODE_COMMAND) {
-            editor.mode = parse_command(&c, &editor);
+            parse_command(&editor, &c);
         } else {
-            editor.mode = parse_replace(&c, &editor);
+            parse_replace(&editor, &c);
         }
 
         // position cursor
