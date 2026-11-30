@@ -36,33 +36,37 @@ void editor_replace(struct Editor *editor, char *character) {
         editor->mode = MODE_COMMAND;
         return;
     }
+
+    struct Buffer *buffer = &editor->buffer;
+
     // Backaspace
-    else if (*character == 127) {
-        editor->buffer.contents[editor->cursor_position - 1] = ' ';
+    if (*character == 127) {
+        buffer->contents[editor->cursor_position - 1] = ' ';
 
         if (editor->cursor_position > 0) {
             editor->cursor_position--;
-            editor->buffer.length--;
+            buffer->length--;
         }
     }
     // TODO: Find out why this check isn't preventing characters
     // outside of A-Z from being printed.
     else if (*character >= 65 || *character <= 90) {
-        editor->buffer.contents[editor->cursor_position++] = (int)*character;
+        buffer->contents[editor->cursor_position++] = (int)*character;
 
-        if (editor->cursor_position >= editor->buffer.length)
-            editor->buffer.length++;
+        if (editor->cursor_position >= buffer->length)
+            buffer->length++;
     }
 }
 
 void editor_write_buffer(struct Editor *editor) {
+    struct Buffer *buffer = &editor->buffer;
+
     // position cursor
     int cursor_position_length =
-        sprintf(editor->buffer.contents + editor->buffer.length, "\x1b[%dG",
+        sprintf(buffer->contents + buffer->length, "\x1b[%dG",
                 editor->cursor_position + 1);
 
-    write(STDIN_FILENO, &editor->buffer,
-          editor->buffer.length + cursor_position_length);
+    write(STDIN_FILENO, buffer, buffer->length + cursor_position_length);
 }
 
 void read_and_render(void) {
