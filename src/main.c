@@ -34,6 +34,7 @@ void editor_replace(struct Editor *editor, char *character) {
     // Escape
     if (*character == 27) {
         editor->mode = MODE_COMMAND;
+        editor->cursor_position--;
         return;
     }
 
@@ -41,12 +42,13 @@ void editor_replace(struct Editor *editor, char *character) {
 
     // Backaspace
     if (*character == 127) {
+        if (editor->cursor_position == 0)
+            return;
+
         buffer->contents[editor->cursor_position - 1] = ' ';
 
-        if (editor->cursor_position > 0) {
-            editor->cursor_position--;
-            buffer->length--;
-        }
+        editor->cursor_position--;
+        buffer->length--;
     }
     // TODO: Find out why this check isn't preventing characters
     // outside of A-Z from being printed.
@@ -93,9 +95,7 @@ void read_and_render(void) {
 
 int main(void) {
     config_terminal();
-
     read_and_render();
-
     reset_terminal();
 
     return 0;
