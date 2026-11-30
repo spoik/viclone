@@ -18,10 +18,10 @@ int parse_command(char *character, struct Editor *editor) {
         case 'i':
             return MODE_REPLACE;
         case 'h':
-            editor->cursor_position = editor->cursor_position - 1;
+            editor->cursor_position--;
             break;
         case 'l':
-            editor->cursor_position = editor->cursor_position + 1;
+            editor->cursor_position++;
             break;
     }
 
@@ -37,14 +37,17 @@ int parse_replace(char *character, struct Editor *editor) {
     // Backaspace
     else if (*character == 127) {
         editor->buffer[editor->cursor_position - 1] = ' ';
+
         if (editor->cursor_position > 0) {
             editor->cursor_position--;
             editor->length--;
         }
-        // TODO: Find out why this check isn't preventing characters
-        // outside of A-Z from being printed.
-    } else if (*character >= 65 || *character <= 90) {
+    }
+    // TODO: Find out why this check isn't preventing characters
+    // outside of A-Z from being printed.
+    else if (*character >= 65 || *character <= 90) {
         editor->buffer[editor->cursor_position++] = (int)*character;
+
         if (editor->cursor_position >= editor->length)
             editor->length++;
     }
