@@ -51,11 +51,19 @@ void editor_replace(struct Editor *editor, char *character) {
     }
 }
 
+void editor_write_buffer(struct Editor *editor) {
+    // position cursor
+    int cursor_position_length = sprintf(editor->buffer + editor->length, "\x1b[%dG",
+                                     editor->cursor_position + 1);
+
+    write(STDIN_FILENO, &editor->buffer,
+          editor->length + cursor_position_length);
+}
+
 void read_and_render(void) {
     reset_terminal_view();
 
     char c;
-    int cursor_position_length;
     struct Editor editor = {.mode = MODE_COMMAND};
 
     while (read(STDIN_FILENO, &c, 1) == 1) {
@@ -69,14 +77,8 @@ void read_and_render(void) {
             editor_replace(&editor, &c);
         }
 
-        // position cursor
-        cursor_position_length =
-            sprintf(editor.buffer + editor.length, "\x1b[%dG",
-                    editor.cursor_position + 1);
-
         reset_terminal_view();
-        write(STDIN_FILENO, &editor.buffer,
-              editor.length + cursor_position_length);
+        editor_write_buffer(&editor);
     }
 }
 
