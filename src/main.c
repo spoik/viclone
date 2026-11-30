@@ -60,6 +60,14 @@ void editor_replace(struct Editor *editor, char *character) {
     }
 }
 
+void editor_parse_input(struct Editor *editor, char *character) {
+    if (editor->mode == MODE_COMMAND) {
+        editor_command(editor, character);
+    } else {
+        editor_replace(editor, character);
+    }
+}
+
 void editor_write_buffer(struct Editor *editor) {
     struct Buffer *buffer = &editor->buffer;
 
@@ -74,19 +82,15 @@ void editor_write_buffer(struct Editor *editor) {
 void read_and_render(void) {
     reset_terminal_view();
 
-    char c;
+    char character;
     struct Editor editor = {.mode = MODE_COMMAND};
 
-    while (read(STDIN_FILENO, &c, 1) == 1) {
+    while (read(STDIN_FILENO, &character, 1) == 1) {
         // ctl + c
-        if (c == 3)
+        if (character == 3)
             break;
 
-        if (editor.mode == MODE_COMMAND) {
-            editor_command(&editor, &c);
-        } else {
-            editor_replace(&editor, &c);
-        }
+        editor_parse_input(&editor, &character);
 
         reset_terminal_view();
         editor_write_buffer(&editor);
