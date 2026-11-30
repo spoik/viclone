@@ -5,67 +5,79 @@
 #define MODE_COMMAND 0
 #define MODE_REPLACE 1
 
-int parse_command(char *character, int *cursor_position) {
+struct Editor {
+    char buffer[100];
+    int cursor_position;
+    int mode;
+    int length;
+};
+
+// Returns the mode the should be changed to.
+int parse_command(char *character, struct Editor *editor) {
     switch (*character) {
         case 'i':
             return MODE_REPLACE;
         case 'h':
-            *cursor_position = *cursor_position - 1;
+            editor->cursor_position = editor->cursor_position - 1;
             break;
         case 'l':
-            *cursor_position = *cursor_position + 1;
+            editor->cursor_position = editor->cursor_position + 1;
             break;
     }
 
     return MODE_COMMAND;
 }
 
+// Returns the mode the should be changed to.
+int parse_replace(char *character, struct Editor *editor) {
+    // Escape
+    if (*character == 27) {
+        return MODE_COMMAND;
+    }
+    // Backaspace
+    else if (*character == 127) {
+        editor->buffer[editor->cursor_position - 1] = ' ';
+        if (editor->cursor_position > 0) {
+            editor->cursor_position--;
+            editor->length--;
+        }
+        // TODO: Find out why this check isn't preventing characters
+        // outside of A-Z from being printed.
+    } else if (*character >= 65 || *character <= 90) {
+        editor->buffer[editor->cursor_position++] = (int)*character;
+        if (editor->cursor_position >= editor->length)
+            editor->length++;
+    }
+
+    return MODE_REPLACE;
+}
+
 void read_and_render(void) {
     reset_terminal_view();
 
     char c;
-    char buffer[100];
-    int cursor_position = 0;
     int cursor_position_length;
-    int length = 0;
-    int mode = MODE_COMMAND;
+    struct Editor editor = {.mode = MODE_COMMAND};
 
     while (read(STDIN_FILENO, &c, 1) == 1) {
         // ctl + c
         if (c == 3)
             break;
 
-        if (mode == MODE_COMMAND) {
-            mode = parse_command(&c, &cursor_position);
+        if (editor.mode == MODE_COMMAND) {
+            editor.mode = parse_command(&c, &editor);
         } else {
-            // Escape
-            if (c == 27) {
-                mode = MODE_COMMAND;
-                continue;
-                // Backaspace
-            } else if (c == 127) {
-                buffer[cursor_position - 1] = ' ';
-                if (cursor_position > 0) {
-                    cursor_position--;
-                    length--;
-                }
-                // TODO: Find out why this check isn't preventing characters
-                // outside of A-Z from being printed.
-            } else if (c >= 65 || c <= 90) {
-                buffer[cursor_position++] = (int)c;
-                if (cursor_position >= length)
-                    length++;
-            } else {
-                continue;
-            }
+            editor.mode = parse_replace(&c, &editor);
         }
 
         // position cursor
         cursor_position_length =
-            sprintf(buffer + length, "\x1b[%dG", cursor_position + 1);
+            sprintf(editor.buffer + editor.length, "\x1b[%dG",
+                    editor.cursor_position + 1);
 
         reset_terminal_view();
-        write(STDIN_FILENO, &buffer, length + cursor_position_length);
+        write(STDIN_FILENO, &editor.buffer,
+              editor.length + cursor_position_length);
     }
 }
 
