@@ -9,9 +9,14 @@ struct CusorPosition {
     int column;
 };
 
-struct Buffer {
+struct Row {
     int length;
     char contents[100];
+};
+
+struct Buffer {
+    int row_length;
+    struct Row rows[100];
 };
 
 struct Editor {
