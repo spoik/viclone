@@ -20,8 +20,6 @@ struct Editor {
     struct Buffer buffer;
 };
 
-void editor_command(struct Editor *editor, char *character);
-void editor_replace(struct Editor *editor, char *character);
 void editor_parse_input(struct Editor *editor, char *character);
 void editor_write_buffer(struct Editor *editor);
 

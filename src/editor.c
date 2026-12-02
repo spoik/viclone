@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <unistd.h>
 
-void editor_command(struct Editor *editor, char *character) {
+static void editor_command(struct Editor *editor, char *character) {
     switch (*character) {
         case 'i':
             editor->mode = MODE_REPLACE;
@@ -16,7 +16,7 @@ void editor_command(struct Editor *editor, char *character) {
     }
 }
 
-void editor_replace(struct Editor *editor, char *character) {
+static void editor_replace(struct Editor *editor, char *character) {
     // Escape
     if (*character == 27) {
         editor->mode = MODE_COMMAND;
@@ -63,5 +63,5 @@ void editor_write_buffer(struct Editor *editor) {
         sprintf(buffer->contents + buffer->length, "\x1b[%dG",
                 editor->cursor_position.column + 1);
 
-    write(STDIN_FILENO, buffer, buffer->length + cursor_position_length);
+    write(STDIN_FILENO, buffer->contents, buffer->length + cursor_position_length);
 }
