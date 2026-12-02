@@ -88,8 +88,9 @@ void editor_parse_input(struct Editor *editor, char *character) {
 
 void editor_write_buffer(struct Editor *editor) {
     struct Buffer *buffer = &editor->buffer;
-    struct CusorPosition *cursor_position = &editor->cursor_position;
 
+    // Measure the total size of an output string needed.
+    //
     // Start at one to account for the ending null character.
     int output_length = 1;
 
@@ -98,6 +99,7 @@ void editor_write_buffer(struct Editor *editor) {
         output_length += buffer->rows[i].length + 1;
     }
 
+    // Build the output string.
     char output[output_length];
 
     int output_position = 0;
@@ -119,10 +121,13 @@ void editor_write_buffer(struct Editor *editor) {
     output[output_position] = '\0';
     output_position++;
 
+    struct CusorPosition *cursor_position = &editor->cursor_position;
+
     // position cursor
     int cursor_position_length =
         sprintf(output + output_position, "\x1b[%d;%dH", cursor_position->row + 1,
                 cursor_position->column + 1);
 
+    // Write the output.
     write(STDIN_FILENO, output, output_position + cursor_position_length);
 }
