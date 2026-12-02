@@ -40,7 +40,7 @@ static void editor_replace(struct Editor *editor, char *character) {
     // TODO: Find out why this check isn't preventing characters
     // outside of A-Z from being printed.
     else if (*character >= 65 || *character <= 90) {
-        buffer->contents[cursor_position->column++] = (int)*character;
+        buffer->contents[cursor_position->column++] = *character;
 
         if (cursor_position->column >= buffer->length)
             buffer->length++;
