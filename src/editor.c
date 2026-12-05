@@ -49,7 +49,7 @@ static void editor_replace(struct Editor *editor, char *character) {
 
     struct Buffer *buffer = &editor->buffer;
     struct CusorPosition *cursor_position = &editor->cursor_position;
-    struct Row *row = &buffer->rows[cursor_position->row];
+    struct Row *row = editor_cursor_row(editor);
 
     // Backaspace
     if (*character == 127) {
