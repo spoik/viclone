@@ -8,6 +8,7 @@ struct Buffer {
     struct Row rows[100];
 };
 
-void buffer_init(struct Buffer *buffer);
+int buffer_init(struct Buffer *buffer);
+void buffer_deinit(struct Buffer *buffer);
 
 #endif

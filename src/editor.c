@@ -1,9 +1,10 @@
 #include "editor.h"
+#include "buffer.h"
 #include <stdio.h>
 #include <unistd.h>
 
-
-void editor_init(struct Editor *editor) { buffer_init(&editor->buffer); }
+int editor_init(struct Editor *editor) { return buffer_init(&editor->buffer); }
+void editor_deinit(struct Editor *editor) { buffer_deinit(&editor->buffer); }
 
 // Returns the row the cursor is currently in.
 struct Row *editor_cursor_row(struct Editor *editor) {

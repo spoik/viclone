@@ -11,3 +11,8 @@ int row_init(struct Row *row) {
 
     return 0;
 }
+
+void row_deinit(struct Row *row) {
+    free(row->contents);
+}
+

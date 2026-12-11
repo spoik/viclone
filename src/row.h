@@ -7,4 +7,5 @@ struct Row {
 };
 
 int row_init(struct Row *row);
+void row_deinit(struct Row *row);
 #endif

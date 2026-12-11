@@ -1,14 +1,18 @@
+CFLAGS =  -Wall -Wextra -Werror -fsanitize=address -g
 SRCS = $(wildcard src/*.c)
-OBJS = $(SRCS:.c=.o)
+OBJS = $(patsubst src/%.c, build/%.o, $(SRCS))
+
+TEST_SRCS = $(wildcard tests/*.c)
+TEST_OBJS = $(filter-out src/main.c build/main.o, $(OBJS))
 
 # Compile main program
 build/viclone: $(OBJS)
 	@mkdir -p $(dir $@)
-	gcc $(OBJS) -o build/viclone
+	gcc $(CFLAGS) $(OBJS) -o build/viclone
 
 build/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	gcc -c $< -o $@
+	gcc $(CFLAGS) -c $< -o $@
 
 # Run main program
 run: build/viclone
@@ -20,8 +24,8 @@ test: tests/run_tests
 	tests/run_tests
 
 # Compile tests
-tests/run_tests: tests/editor.c $(OBJS)
-	gcc -o tests/run_tests tests/editor.c -lcriterion -Lbuild -leditor
+tests/run_tests: $(TEST_OBJS) $(TEST_SRCS)
+	gcc $(CFLAGS) $(TEST_OBJS) $(TEST_SRCS) -lcriterion -o tests/run_tests
 
 # Clean
 clean:

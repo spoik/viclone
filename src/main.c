@@ -19,6 +19,8 @@ void read_and_render(void) {
         reset_terminal_view();
         editor_write_buffer(&editor);
     }
+
+    editor_deinit(&editor);
 }
 
 int main(void) {

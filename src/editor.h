@@ -17,7 +17,9 @@ struct Editor {
     struct Buffer buffer;
 };
 
-void editor_init(struct Editor *editor);
+int editor_init(struct Editor *editor);
+void editor_deinit(struct Editor *editor);
+
 struct Row *editor_cursor_row(struct Editor *editor);
 void editor_parse_input(struct Editor *editor, char *character);
 void editor_write_buffer(struct Editor *editor);
