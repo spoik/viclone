@@ -2,8 +2,11 @@
 #include <stdio.h>
 #include <unistd.h>
 
+
+void editor_init(struct Editor *editor) { buffer_init(&editor->buffer); }
+
 // Returns the row the cursor is currently in.
-struct Row* editor_cursor_row(struct Editor* editor) {
+struct Row *editor_cursor_row(struct Editor *editor) {
     return &editor->buffer.rows[editor->cursor_position.row];
 }
 
@@ -19,7 +22,8 @@ static void editor_command(struct Editor *editor, char *character) {
             editor->cursor_position.column--;
             break;
         case 'l':
-            if (editor->cursor_position.column == editor_cursor_row(editor)->length - 1)
+            if (editor->cursor_position.column ==
+                editor_cursor_row(editor)->length - 1)
                 break;
 
             editor->cursor_position.column++;
@@ -125,8 +129,8 @@ void editor_write_buffer(struct Editor *editor) {
 
     // position cursor
     int cursor_position_length =
-        sprintf(output + output_position, "\x1b[%d;%dH", cursor_position->row + 1,
-                cursor_position->column + 1);
+        sprintf(output + output_position, "\x1b[%d;%dH",
+                cursor_position->row + 1, cursor_position->column + 1);
 
     // Write the output.
     write(STDIN_FILENO, output, output_position + cursor_position_length);

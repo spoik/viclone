@@ -7,6 +7,7 @@ void read_and_render(void) {
 
     char character;
     struct Editor editor = {.mode = MODE_COMMAND};
+    editor_init(&editor);
 
     while (read(STDIN_FILENO, &character, 1) == 1) {
         // ctl + c
