@@ -3,7 +3,29 @@
 #include <criterion/internal/new_asserts.h>
 #include <criterion/internal/test.h>
 #include <criterion/new/assert.h>
+#include <stdlib.h>
 #include <string.h>
+
+static struct Editor *editor;
+
+void init(void) {
+    editor = malloc(sizeof(*editor));
+
+    if (editor == NULL) {
+        cr_fail("Failed to malloc editor.");
+    }
+
+    memset(editor, 0, sizeof(*editor));
+    int result = editor_init(editor);
+
+    if (result != 0) {
+        cr_fail("Failed to init editor.");
+    }
+}
+void fini(void) {
+    editor_deinit(editor);
+    free(editor);
+}
 
 void row_set_contents(struct Row *row, char *contents) {
     int length = strlen(contents);
@@ -11,15 +33,8 @@ void row_set_contents(struct Row *row, char *contents) {
     row->length = length;
 }
 
-Test(editor, editor_cursor_row) {
-    struct Editor editor = {};
-    int result = editor_init(&editor);
-
-    if (result != 0) {
-        cr_fail("Failed to init editor.");
-    }
-
-    struct Buffer *buffer = &editor.buffer;
+Test(editor, editor_cursor_row, .init = init, .fini = fini) {
+    struct Buffer *buffer = &editor->buffer;
 
     // Setup
     struct Row *row1 = &buffer->rows[0];
@@ -36,12 +51,10 @@ Test(editor, editor_cursor_row) {
     struct Row *cursor_row;
 
     // Assert
-    cursor_row = editor_cursor_row(&editor);
+    cursor_row = editor_cursor_row(editor);
     cr_assert(eq(str, cursor_row->contents, row1_contents));
 
-    editor.cursor_position.row = 1;
-    cursor_row = editor_cursor_row(&editor);
+    editor->cursor_position.row = 1;
+    cursor_row = editor_cursor_row(editor);
     cr_assert(eq(str, cursor_row->contents, row2_contents));
-
-    editor_deinit(&editor);
 }
