@@ -11,7 +11,7 @@ void row_set_contents(struct Row *row, char *contents) {
     row->length = length;
 }
 
-Test(editor, editor_cursor_row) { //, .init = setup, .fini = teardown) {
+Test(editor, editor_cursor_row) {
     struct Editor editor = {};
     int result = editor_init(&editor);
 
