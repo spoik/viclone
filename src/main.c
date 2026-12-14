@@ -3,7 +3,7 @@
 #include <unistd.h>
 
 void read_and_render(void) {
-    reset_terminal_view();
+    terminal_reset_view();
 
     char character;
     struct Editor editor = {.mode = MODE_COMMAND};
@@ -16,7 +16,7 @@ void read_and_render(void) {
 
         editor_parse_input(&editor, &character);
 
-        reset_terminal_view();
+        terminal_reset_view();
         editor_write_buffer(&editor);
     }
 
@@ -24,9 +24,9 @@ void read_and_render(void) {
 }
 
 int main(void) {
-    config_terminal();
+    terminal_config();
     read_and_render();
-    reset_terminal();
+    terminal_reset();
 
     return 0;
 }
