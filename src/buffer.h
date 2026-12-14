@@ -5,10 +5,12 @@
 
 struct Buffer {
     int row_length;
+    int rows_size;
     struct Row rows[100];
 };
 
 int buffer_init(struct Buffer *buffer);
 void buffer_deinit(struct Buffer *buffer);
+int buffer_rows_total_length(struct Buffer *buffer);
 
 #endif

@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <unistd.h>
 
+const char CURSOR_POSITION_TEMPLATE[] = "\x1b[%d;%dH";
+
 int editor_init(struct Editor *editor) { return buffer_init(&editor->buffer); }
 void editor_deinit(struct Editor *editor) { buffer_deinit(&editor->buffer); }
 
@@ -91,18 +93,26 @@ void editor_parse_input(struct Editor *editor, char *character) {
     }
 }
 
+int cursor_position_write(struct CusorPosition *cursor_position, char *buffer,
+                          int max_length) {
+    return snprintf(buffer, max_length, CURSOR_POSITION_TEMPLATE,
+                    cursor_position->row + 1, cursor_position->column + 1);
+}
+
 void editor_write_buffer(struct Editor *editor) {
     struct Buffer *buffer = &editor->buffer;
+    struct CusorPosition *cursor_position = &editor->cursor_position;
 
-    // Measure the total size of an output string needed.
-    //
-    // Start at one to account for the ending null character.
-    int output_length = 1;
+    int output_length = buffer_rows_total_length(&editor->buffer);
 
-    for (int i = 0; i <= buffer->row_length; i++) {
-        // + 1 for the newline output for each row.
-        output_length += buffer->rows[i].length + 1;
-    }
+    // Add one to account for the ending null character.
+    output_length += 1;
+
+    // TODO: Check return for errors.
+    int cursor_position_length = cursor_position_write(cursor_position, NULL,
+    0);
+
+    output_length += cursor_position_length;
 
     // Build the output string.
     char output[output_length];
@@ -126,12 +136,10 @@ void editor_write_buffer(struct Editor *editor) {
     output[output_position] = '\0';
     output_position++;
 
-    struct CusorPosition *cursor_position = &editor->cursor_position;
-
-    // position cursor
-    int cursor_position_length =
-        sprintf(output + output_position, "\x1b[%d;%dH",
-                cursor_position->row + 1, cursor_position->column + 1);
+    // position the cursor
+    // TODO: Check return for errors.
+    cursor_position_write(cursor_position, output + output_position,
+                          output_length);
 
     // Write the output.
     write(STDIN_FILENO, output, output_position + cursor_position_length);
