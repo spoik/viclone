@@ -178,3 +178,15 @@ Test(editor_parse_input, command_l_2_characters_right, .init = init, .fini = fin
     cr_assert(eq(int, editor->cursor_position.column, 1));
 }
 
+// i command tests
+
+Test(editor_parse_input, command_i, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+
+    cr_assert(eq(int, editor->mode, MODE_COMMAND));
+
+    char c = 'i';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->mode, MODE_REPLACE));
+}
