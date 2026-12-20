@@ -25,7 +25,7 @@ static void editor_command(struct Editor *editor, char *character) {
             editor->cursor_position.column--;
             break;
         case 'l':
-            if (editor->cursor_position.column ==
+            if (editor->cursor_position.column >=
                 editor_cursor_row(editor)->length - 1)
                 break;
 

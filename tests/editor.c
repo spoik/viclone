@@ -33,7 +33,7 @@ void row_set_contents(struct Row *row, char *contents) {
     row->length = length;
 }
 
-Test(editor, editor_cursor_row, .init = init, .fini = fini) {
+Test(editor_cursor_row, basic, .init = init, .fini = fini) {
     struct Buffer *buffer = &editor->buffer;
 
     // Setup
@@ -59,7 +59,20 @@ Test(editor, editor_cursor_row, .init = init, .fini = fini) {
     cr_assert(eq(str, cursor_row->contents, row2_contents));
 }
 
-Test(editor, editor_parse_input, .init = init, .fini = fini) {
+// j command tests
+
+Test(editor_parse_input, command_j_no_row_below, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+
+    cr_assert(eq(int, editor->cursor_position.row, 0));
+
+    char c = 'j';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.row, 0));
+}
+
+Test(editor_parse_input, command_j_row_below, .init = init, .fini = fini) {
     editor->mode = MODE_COMMAND;
     editor->buffer.row_length++;
 
@@ -70,3 +83,98 @@ Test(editor, editor_parse_input, .init = init, .fini = fini) {
 
     cr_assert(eq(int, editor->cursor_position.row, 1));
 }
+
+// k command tests
+Test(editor_parse_input, command_k_no_row_above, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+
+    cr_assert(eq(int, editor->cursor_position.row, 0));
+
+    char c = 'k';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.row, 0));
+}
+
+Test(editor_parse_input, command_k_row_above, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+    editor->buffer.row_length++;
+    editor->cursor_position.row = 1;
+
+    cr_assert(eq(int, editor->cursor_position.row, 1));
+
+    char c = 'k';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.row, 0));
+}
+
+// h command tests
+
+Test(editor_parse_input, command_h_no_character_left, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+
+    char c = 'h';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+}
+
+Test(editor_parse_input, command_h_character_left, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+    editor->cursor_position.column = 1;
+
+    cr_assert(eq(int, editor->cursor_position.column, 1));
+
+    char c = 'h';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+}
+
+// l command tests
+
+Test(editor_parse_input, command_l_no_character_right, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+
+    char c = 'l';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+}
+
+Test(editor_parse_input, command_l_1_character_right, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+
+    struct Row *row = editor_cursor_row(editor);
+    row->contents[0] = 'a';
+    row->length++;
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+
+    char c = 'l';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+}
+
+Test(editor_parse_input, command_l_2_characters_right, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+
+    struct Row *row = editor_cursor_row(editor);
+    row->contents[0] = 'a';
+    row->contents[1] = 'b';
+    row->length+=2;
+
+    cr_assert(eq(int, editor->cursor_position.column, 0));
+
+    char c = 'l';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.column, 1));
+}
+
