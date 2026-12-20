@@ -2,7 +2,7 @@ CFLAGS =  -Wall -Wextra -Werror -fsanitize=address -g
 SRCS = $(wildcard src/*.c)
 OBJS = $(patsubst src/%.c, build/%.o, $(SRCS))
 
-TEST_SRCS = $(wildcard tests/*.c)
+TEST_SRCS = $(wildcard tests/*.c tests/*/*.c tests/*/*/*.c)
 TEST_OBJS = $(filter-out src/main.c build/main.o, $(OBJS))
 
 # Compile main program
