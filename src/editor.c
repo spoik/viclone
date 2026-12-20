@@ -14,34 +14,36 @@ struct Row *editor_cursor_row(struct Editor *editor) {
 }
 
 static void editor_command(struct Editor *editor, char *character) {
+    struct CusorPosition *cursor_position = &editor->cursor_position;
+
     switch (*character) {
         case 'i':
             editor->mode = MODE_REPLACE;
             return;
         case 'h':
-            if (editor->cursor_position.column == 0)
+            if (cursor_position->column == 0)
                 break;
 
-            editor->cursor_position.column--;
+            cursor_position->column--;
             break;
         case 'l':
-            if (editor->cursor_position.column >=
+            if (cursor_position->column >=
                 editor_cursor_row(editor)->length - 1)
                 break;
 
-            editor->cursor_position.column++;
+            cursor_position->column++;
             break;
         case 'j':
-            if (editor->cursor_position.row == editor->buffer.row_length)
+            if (cursor_position->row == editor->buffer.row_length)
                 break;
 
-            editor->cursor_position.row++;
+            cursor_position->row++;
             break;
         case 'k':
-            if (editor->cursor_position.row == 0)
+            if (cursor_position->row == 0)
                 break;
 
-            editor->cursor_position.row--;
+            cursor_position->row--;
             break;
     }
 }
@@ -109,8 +111,8 @@ void editor_write_buffer(struct Editor *editor) {
     output_length += 1;
 
     // TODO: Check return for errors.
-    int cursor_position_length = cursor_position_write(cursor_position, NULL,
-    0);
+    int cursor_position_length =
+        cursor_position_write(cursor_position, NULL, 0);
 
     output_length += cursor_position_length;
 
