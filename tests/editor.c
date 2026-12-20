@@ -58,3 +58,15 @@ Test(editor, editor_cursor_row, .init = init, .fini = fini) {
     cursor_row = editor_cursor_row(editor);
     cr_assert(eq(str, cursor_row->contents, row2_contents));
 }
+
+Test(editor, editor_parse_input, .init = init, .fini = fini) {
+    editor->mode = MODE_COMMAND;
+    editor->buffer.row_length++;
+
+    cr_assert(eq(int, editor->cursor_position.row, 0));
+
+    char c = 'j';
+    editor_parse_input(editor, &c);
+
+    cr_assert(eq(int, editor->cursor_position.row, 1));
+}
