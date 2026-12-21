@@ -5,6 +5,6 @@
 
 extern struct Editor *test_editor;
 
-void create_editor(void);
-void destroy_editor(void);
+void test_editor_create(void);
+void test_editor_destroy(void);
 #endif

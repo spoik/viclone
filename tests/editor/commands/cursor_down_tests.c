@@ -1,10 +1,10 @@
 #include "../../../src/editor.h"
-#include "../../editor_test.h"
+#include "../../test_editor.h"
 #include <criterion/criterion.h>
 #include <criterion/internal/new_asserts.h>
 
-Test(editor_parse_input, command_j_no_row_below, .init = create_editor,
-     .fini = destroy_editor) {
+Test(editor_parse_input, command_j_no_row_below, .init = test_editor_create,
+     .fini = test_editor_destroy) {
     test_editor->mode = MODE_COMMAND;
 
     cr_assert(eq(int, test_editor->cursor_position.row, 0));
@@ -15,8 +15,8 @@ Test(editor_parse_input, command_j_no_row_below, .init = create_editor,
     cr_assert(eq(int, test_editor->cursor_position.row, 0));
 }
 
-Test(editor_parse_input, command_j_row_below, .init = create_editor,
-     .fini = destroy_editor) {
+Test(editor_parse_input, command_j_row_below, .init = test_editor_create,
+     .fini = test_editor_destroy) {
     test_editor->mode = MODE_COMMAND;
     test_editor->buffer.row_length++;
 

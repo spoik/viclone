@@ -1,5 +1,6 @@
 #include "../src/editor.h"
-#include "editor_test.h"
+#include "test_editor.h"
+#include "test_editor.h"
 #include <criterion/criterion.h>
 #include <criterion/internal/new_asserts.h>
 #include <criterion/internal/test.h>
@@ -12,7 +13,7 @@ void row_set_contents(struct Row *row, char *contents) {
     row->length = length;
 }
 
-Test(editor_cursor_row, basic, .init = create_editor, .fini = destroy_editor) {
+Test(editor_cursor_row, basic, .init = test_editor_create, .fini = test_editor_destroy) {
     struct Buffer *buffer = &test_editor->buffer;
 
     // Setup

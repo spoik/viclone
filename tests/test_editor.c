@@ -1,4 +1,4 @@
-#include "editor_test.h"
+#include "test_editor.h"
 #include <criterion/criterion.h>
 #include <criterion/new/assert.h>
 #include <stdio.h>
@@ -6,7 +6,7 @@
 
 struct Editor *test_editor = NULL;
 
-void create_editor(void) {
+void test_editor_create(void) {
     test_editor = malloc(sizeof(*test_editor));
 
     if (test_editor == NULL) {
@@ -20,7 +20,7 @@ void create_editor(void) {
         cr_fail("Failed to init editor.");
     }
 }
-void destroy_editor(void) {
+void test_editor_destroy(void) {
     editor_deinit(test_editor);
     free(test_editor);
 }
