@@ -3,9 +3,8 @@
 #include <criterion/criterion.h>
 #include <criterion/internal/new_asserts.h>
 
-Test(editor_parse_input, command_h_no_character_left, .init = test_editor_create,
+Test(editor_parse_input, command_h_no_character_left, .init = test_editor_create_command_mode,
      .fini = test_editor_destroy) {
-    test_editor->mode = MODE_COMMAND;
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 
@@ -15,9 +14,8 @@ Test(editor_parse_input, command_h_no_character_left, .init = test_editor_create
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 }
 
-Test(editor_parse_input, command_h_character_left, .init = test_editor_create,
+Test(editor_parse_input, command_h_character_left, .init = test_editor_create_command_mode,
      .fini = test_editor_destroy) {
-    test_editor->mode = MODE_COMMAND;
     test_editor->cursor_position.column = 1;
 
     cr_assert(eq(int, test_editor->cursor_position.column, 1));

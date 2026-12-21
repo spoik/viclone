@@ -6,5 +6,6 @@
 extern struct Editor *test_editor;
 
 void test_editor_create(void);
+void test_editor_create_command_mode(void);
 void test_editor_destroy(void);
 #endif
