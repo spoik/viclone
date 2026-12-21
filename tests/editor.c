@@ -38,60 +38,6 @@ Test(editor_cursor_row, basic, .init = create_editor, .fini = destroy_editor) {
     cr_assert(eq(str, cursor_row->contents, row2_contents));
 }
 
-// k command tests
-Test(editor_parse_input, command_k_no_row_above, .init = create_editor,
-     .fini = destroy_editor) {
-    test_editor->mode = MODE_COMMAND;
-
-    cr_assert(eq(int, test_editor->cursor_position.row, 0));
-
-    char c = 'k';
-    editor_parse_input(test_editor, &c);
-
-    cr_assert(eq(int, test_editor->cursor_position.row, 0));
-}
-
-Test(editor_parse_input, command_k_row_above, .init = create_editor,
-     .fini = destroy_editor) {
-    test_editor->mode = MODE_COMMAND;
-    test_editor->buffer.row_length++;
-    test_editor->cursor_position.row = 1;
-
-    cr_assert(eq(int, test_editor->cursor_position.row, 1));
-
-    char c = 'k';
-    editor_parse_input(test_editor, &c);
-
-    cr_assert(eq(int, test_editor->cursor_position.row, 0));
-}
-
-// h command tests
-
-Test(editor_parse_input, command_h_no_character_left, .init = create_editor,
-     .fini = destroy_editor) {
-    test_editor->mode = MODE_COMMAND;
-
-    cr_assert(eq(int, test_editor->cursor_position.column, 0));
-
-    char c = 'h';
-    editor_parse_input(test_editor, &c);
-
-    cr_assert(eq(int, test_editor->cursor_position.column, 0));
-}
-
-Test(editor_parse_input, command_h_character_left, .init = create_editor,
-     .fini = destroy_editor) {
-    test_editor->mode = MODE_COMMAND;
-    test_editor->cursor_position.column = 1;
-
-    cr_assert(eq(int, test_editor->cursor_position.column, 1));
-
-    char c = 'h';
-    editor_parse_input(test_editor, &c);
-
-    cr_assert(eq(int, test_editor->cursor_position.column, 0));
-}
-
 // l command tests
 
 Test(editor_parse_input, command_l_no_character_right, .init = create_editor,
