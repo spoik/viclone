@@ -26,6 +26,11 @@ void test_editor_create_command_mode(void) {
     test_editor->mode = MODE_COMMAND;
 }
 
+void test_editor_create_replace_mode(void) {
+    test_editor_create();
+    test_editor->mode = MODE_REPLACE;
+}
+
 void test_editor_destroy(void) {
     editor_deinit(test_editor);
     free(test_editor);
