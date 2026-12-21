@@ -5,6 +5,8 @@ static const int INITIAL_ROWS_SIZE = 100;
 
 int buffer_init(struct Buffer *buffer) {
     buffer->rows_size = INITIAL_ROWS_SIZE;
+    buffer->row_length = 1;
+
     for (int i = 0; i < buffer->rows_size; i++) {
         int result = row_init(&buffer->rows[i]);
 

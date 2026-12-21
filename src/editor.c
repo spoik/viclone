@@ -34,7 +34,7 @@ static void editor_command(struct Editor *editor, char *character) {
             cursor_position->column++;
             break;
         case 'j':
-            if (cursor_position->row == editor->buffer.row_length)
+            if (cursor_position->row+1 == editor->buffer.row_length)
                 break;
 
             cursor_position->row++;
