@@ -5,6 +5,9 @@ OBJS = $(patsubst src/%.c, build/%.o, $(SRCS))
 TEST_SRCS = $(wildcard tests/*.c tests/*/*.c tests/*/*/*.c)
 TEST_OBJS = $(filter-out src/main.c build/main.o, $(OBJS))
 
+bear:
+	bear -- make
+
 # Compile main program
 build/viclone: $(OBJS)
 	@mkdir -p $(dir $@)
@@ -25,7 +28,7 @@ test: tests/run_tests
 
 # Compile tests
 tests/run_tests: $(TEST_OBJS) $(TEST_SRCS)
-	gcc $(CFLAGS) $(TEST_OBJS) $(TEST_SRCS) -lcriterion -o tests/run_tests
+	gcc -I. $(CFLAGS) $(TEST_OBJS) $(TEST_SRCS) -lcriterion -o tests/run_tests
 
 # Clean
 clean:

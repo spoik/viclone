@@ -1,4 +1,4 @@
-#include "test_editor.h"
+#include "tests/test_editor.h"
 #include <criterion/criterion.h>
 #include <criterion/new/assert.h>
 #include <stdio.h>

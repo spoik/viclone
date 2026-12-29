@@ -1,7 +1,7 @@
 #ifndef EDITOR_TEST
 #define EDITOR_TEST
 
-#include "../src/editor.h"
+#include "src/editor.h"
 
 extern struct Editor *test_editor;
 
