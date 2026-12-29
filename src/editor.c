@@ -101,7 +101,7 @@ int cursor_position_write(struct CusorPosition *cursor_position, char *buffer,
                     cursor_position->row + 1, cursor_position->column + 1);
 }
 
-void editor_write_buffer(struct Editor *editor) {
+void editor_write_buffer(struct Editor *editor, int fd) {
     struct Buffer *buffer = &editor->buffer;
     struct CusorPosition *cursor_position = &editor->cursor_position;
 
@@ -142,7 +142,6 @@ void editor_write_buffer(struct Editor *editor) {
     // TODO: Check return for errors.
     cursor_position_write(cursor_position, output + output_position,
                           output_length);
-
     // Write the output.
-    write(STDIN_FILENO, output, output_position + cursor_position_length);
+    write(fd, output, output_position + cursor_position_length);
 }

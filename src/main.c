@@ -17,7 +17,7 @@ void read_and_render(void) {
         editor_parse_input(&editor, &character);
 
         terminal_reset_view();
-        editor_write_buffer(&editor);
+        editor_write_buffer(&editor, STDIN_FILENO);
     }
 
     editor_deinit(&editor);
