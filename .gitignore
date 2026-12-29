@@ -57,3 +57,4 @@ dkms.conf
 src/viclone
 tests/run_tests
 build/
+compile_commands.json

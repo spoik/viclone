@@ -1,15 +1,17 @@
-CFLAGS =  -Wall -Wextra -Werror -fsanitize=address -g
+CFLAGS = -Wall -Wextra -Werror -fsanitize=address -g -Isrc
 SRCS = $(wildcard src/*.c)
 OBJS = $(patsubst src/%.c, build/%.o, $(SRCS))
 
 TEST_SRCS = $(wildcard tests/*.c tests/*/*.c tests/*/*/*.c)
 TEST_OBJS = $(filter-out src/main.c build/main.o, $(OBJS))
 
-bear:
+.DEFAULT_GOAL := build
+
+bear: clean
 	bear -- make
 
 # Compile main program
-build/viclone: $(OBJS)
+build: $(OBJS)
 	@mkdir -p $(dir $@)
 	gcc $(CFLAGS) $(OBJS) -o build/viclone
 
@@ -23,6 +25,7 @@ run: build/viclone
 
 # Tests
 # Run the tests
+test: CFLAGS += -Itests
 test: tests/run_tests
 	tests/run_tests
 
@@ -33,4 +36,4 @@ tests/run_tests: $(TEST_OBJS) $(TEST_SRCS)
 # Clean
 clean:
 	rm -rf build
-	rm tests/run_tests
+	rm -f tests/run_tests
