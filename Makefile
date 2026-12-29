@@ -31,7 +31,7 @@ test: tests/run_tests
 
 # Compile tests
 tests/run_tests: $(TEST_OBJS) $(TEST_SRCS)
-	gcc -I. $(CFLAGS) $(TEST_OBJS) $(TEST_SRCS) -lcriterion -o tests/run_tests
+	gcc $(CFLAGS) $(TEST_OBJS) $(TEST_SRCS) -lcriterion -o tests/run_tests
 
 # Clean
 clean:
