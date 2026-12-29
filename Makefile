@@ -8,7 +8,7 @@ TEST_OBJS = $(filter-out src/main.c build/main.o, $(OBJS))
 .DEFAULT_GOAL := build
 
 bear: clean
-	bear -- make
+	bear -- make build tests/run_tests
 
 # Compile main program
 build: $(OBJS)
@@ -25,11 +25,11 @@ run: build/viclone
 
 # Tests
 # Run the tests
-test: CFLAGS += -Itests
 test: tests/run_tests
 	tests/run_tests
 
 # Compile tests
+tests/run_tests: CFLAGS += -Itests
 tests/run_tests: $(TEST_OBJS) $(TEST_SRCS)
 	gcc $(CFLAGS) $(TEST_OBJS) $(TEST_SRCS) -lcriterion -o tests/run_tests
 
