@@ -31,8 +31,7 @@ static void teardown() {
 Test(editor_write_buffer_simple, tmp, .init = setup,
      .fini = teardown) {
     // Setup
-    char c = 'A';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'A');
 
     // Subject
     int buffer_size = editor_write_buffer(test_editor, test_fd);

@@ -13,10 +13,10 @@ struct Row *editor_cursor_row(struct Editor *editor) {
     return &editor->buffer.rows[editor->cursor_position.row];
 }
 
-static void editor_command(struct Editor *editor, char *character) {
+static void editor_command(struct Editor *editor, char character) {
     struct CusorPosition *cursor_position = &editor->cursor_position;
 
-    switch (*character) {
+    switch (character) {
         case 'i':
             editor->mode = MODE_REPLACE;
             return;
@@ -48,9 +48,9 @@ static void editor_command(struct Editor *editor, char *character) {
     }
 }
 
-static void editor_replace(struct Editor *editor, char *character) {
+static void editor_replace(struct Editor *editor, char character) {
     // Escape
-    if (*character == 27) {
+    if (character == 27) {
         editor->mode = MODE_COMMAND;
         editor->cursor_position.column--;
         return;
@@ -61,7 +61,7 @@ static void editor_replace(struct Editor *editor, char *character) {
     struct Row *row = editor_cursor_row(editor);
 
     // Backaspace
-    if (*character == 127) {
+    if (character == 127) {
         if (editor->cursor_position.column == 0)
             return;
 
@@ -69,7 +69,7 @@ static void editor_replace(struct Editor *editor, char *character) {
 
         cursor_position->column--;
         row->length--;
-    } else if (*character == '\n') {
+    } else if (character == '\n') {
         cursor_position->column = 0;
         cursor_position->row++;
 
@@ -79,15 +79,15 @@ static void editor_replace(struct Editor *editor, char *character) {
     }
     // TODO: Find out why this check isn't preventing characters
     // outside of A-Z from being printed.
-    else if (*character >= 65 || *character <= 90) {
-        row->contents[cursor_position->column++] = *character;
+    else if (character >= 65 || character <= 90) {
+        row->contents[cursor_position->column++] = character;
 
         if (cursor_position->column >= row->length)
             row->length++;
     }
 }
 
-void editor_parse_input(struct Editor *editor, char *character) {
+void editor_parse_input(struct Editor *editor, char character) {
     if (editor->mode == MODE_COMMAND) {
         editor_command(editor, character);
     } else {

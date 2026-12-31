@@ -11,8 +11,7 @@ Test(editor_replace, newline_from_empty_row, .init = test_editor_create_replace_
     cr_assert(eq(int, cursor_position->column, 0));
     cr_assert(eq(int, buffer->row_length, 1));
 
-    char c = '\n';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, '\n');
 
     cr_assert(eq(int, cursor_position->row, 1));
     cr_assert(eq(int, cursor_position->column, 0));
@@ -24,17 +23,14 @@ Test(editor_replace, newline_from_nonempty_row, .init = test_editor_create_repla
     struct CusorPosition *cursor_position = &test_editor->cursor_position;
     struct Buffer *buffer = &test_editor->buffer;
 
-    char c = 'A';
-    editor_parse_input(test_editor, &c);
-    c = 'B';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'A');
+    editor_parse_input(test_editor, 'B');
 
     cr_assert(eq(int, cursor_position->row, 0));
     cr_assert(eq(int, cursor_position->column, 2));
     cr_assert(eq(int, buffer->row_length, 1));
 
-    c = '\n';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, '\n');
 
     cr_assert(eq(int, cursor_position->row, 1));
     cr_assert(eq(int, cursor_position->column, 0));

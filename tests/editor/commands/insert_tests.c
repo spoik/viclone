@@ -5,8 +5,7 @@
 
 Test(editor_parse_input, command_i, .init = test_editor_create_command_mode,
      .fini = test_editor_destroy) {
-    char c = 'i';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'i');
 
     cr_assert(eq(int, test_editor->mode, MODE_REPLACE));
 }

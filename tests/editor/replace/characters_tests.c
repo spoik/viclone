@@ -12,16 +12,14 @@ Test(editor_replace, characters, .init = test_editor_create_replace_mode,
     cr_assert(eq(int, cursor_position->column, 0));
     cr_assert(eq(chr, row->length, 0));
 
-    char c = 'A';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'A');
 
     cr_assert(eq(int, cursor_position->row, 0));
     cr_assert(eq(int, cursor_position->column, 1));
     cr_assert(eq(chr, row->length, 1));
     cr_assert(eq(chr, row->contents[0], 'A'));
 
-    c = 'B';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'B');
 
     cr_assert(eq(int, cursor_position->row, 0));
     cr_assert(eq(int, cursor_position->column, 2));

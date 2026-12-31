@@ -8,8 +8,7 @@ Test(editor_parse_input, command_h_no_character_left, .init = test_editor_create
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 
-    char c = 'h';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'h');
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 }
@@ -20,8 +19,7 @@ Test(editor_parse_input, command_h_character_left, .init = test_editor_create_co
 
     cr_assert(eq(int, test_editor->cursor_position.column, 1));
 
-    char c = 'h';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'h');
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 }

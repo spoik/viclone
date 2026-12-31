@@ -8,8 +8,7 @@ Test(editor_parse_input, command_l_no_character_right,
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 
-    char c = 'l';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'l');
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 }
@@ -23,8 +22,7 @@ Test(editor_parse_input, command_l_1_character_right,
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 
-    char c = 'l';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'l');
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 }
@@ -39,8 +37,7 @@ Test(ditor_parse_input, command_l_2_characters_right,
 
     cr_assert(eq(int, test_editor->cursor_position.column, 0));
 
-    char c = 'l';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'l');
 
     cr_assert(eq(int, test_editor->cursor_position.column, 1));
 }

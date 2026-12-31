@@ -14,7 +14,7 @@ void read_and_render(void) {
         if (character == 3)
             break;
 
-        editor_parse_input(&editor, &character);
+        editor_parse_input(&editor, character);
 
         terminal_reset_view();
         editor_write_buffer(&editor, STDIN_FILENO);

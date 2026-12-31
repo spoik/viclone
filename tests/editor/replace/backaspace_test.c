@@ -8,10 +8,8 @@ Test(editor_replace, backspace, .init = test_editor_create_replace_mode,
     struct CusorPosition *cursor_position = &test_editor->cursor_position;
     struct Row *row = editor_cursor_row(test_editor);
 
-    char c = 'A';
-    editor_parse_input(test_editor, &c);
-    c = 'B';
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 'A');
+    editor_parse_input(test_editor, 'B');
 
     cr_assert(eq(int, cursor_position->row, 0));
     cr_assert(eq(int, cursor_position->column, 2));
@@ -19,8 +17,7 @@ Test(editor_replace, backspace, .init = test_editor_create_replace_mode,
     cr_assert(eq(chr, row->contents[0], 'A'));
     cr_assert(eq(chr, row->contents[1], 'B'));
 
-    c = 127;
-    editor_parse_input(test_editor, &c);
+    editor_parse_input(test_editor, 127);
 
     cr_assert(eq(int, cursor_position->row, 0));
     cr_assert(eq(int, cursor_position->column, 1));
