@@ -1,6 +1,6 @@
 #include "editor.h"
 #include "buffer.h"
-#include "editor_cursor_commands.h"
+#include "editor/cursor_commands.h"
 #include <stdio.h>
 #include <unistd.h>
 

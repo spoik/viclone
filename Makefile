@@ -1,5 +1,5 @@
 CFLAGS = -Wall -Wextra -Werror -fsanitize=address -g -Isrc
-SRCS = $(wildcard src/*.c)
+SRCS = $(shell find src -name '*.c')
 OBJS = $(patsubst src/%.c, build/%.o, $(SRCS))
 
 TEST_SRCS = $(wildcard tests/*.c tests/*/*.c tests/*/*/*.c)

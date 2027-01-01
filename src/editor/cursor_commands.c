@@ -1,4 +1,4 @@
-#include "editor_cursor_commands.h"
+#include "editor/cursor_commands.h"
 
 void editor_move_cursor_right(struct Editor *editor) {
     if (editor->cursor_position.column >=
