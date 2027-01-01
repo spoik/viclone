@@ -22,7 +22,7 @@ void buffer_deinit(struct Buffer *buffer) {
         row_deinit(&buffer->rows[i]);
 }
 
-int buffer_rows_total_length(struct Buffer *buffer) {
+int buffer_rows_total_length(const struct Buffer *buffer) {
     int length = 0;
 
     for (int i = 0; i <= buffer->row_length; i++) {

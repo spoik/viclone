@@ -11,6 +11,6 @@ struct Buffer {
 
 int buffer_init(struct Buffer *buffer);
 void buffer_deinit(struct Buffer *buffer);
-int buffer_rows_total_length(struct Buffer *buffer);
+int buffer_rows_total_length(const struct Buffer *buffer);
 
 #endif

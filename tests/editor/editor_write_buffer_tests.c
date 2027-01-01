@@ -9,7 +9,7 @@
 
 int test_fd;
 
-static int create_memfd() {
+static int create_memfd(void) {
     int fd = memfd_create("test_fd", MFD_CLOEXEC);
 
     if (fd == -1) 
@@ -18,12 +18,12 @@ static int create_memfd() {
     return fd;
 }
 
-static void setup() {
+static void setup(void) {
     test_editor_create_replace_mode();
     test_fd = create_memfd();
 }
 
-static void teardown() {
+static void teardown(void) {
     close(test_fd);
     test_editor_destroy();
 }
@@ -35,7 +35,7 @@ static void editor_parse_inputs(struct Editor* editor, const char* inputs) {
         editor_parse_input(editor, inputs[i]);
 }
 
-static int subject() {
+static int subject(void) {
     int buffer_size = editor_write_buffer(test_editor, test_fd);
 
     // Assert
