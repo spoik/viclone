@@ -1,10 +1,7 @@
 #include "editor.h"
 #include "buffer.h"
 #include "editor/cursor_commands.h"
-#include <stdio.h>
 #include <unistd.h>
-
-const char CURSOR_POSITION_TEMPLATE[] = "\x1b[%d;%dH";
 
 int editor_init(struct Editor *editor) { return buffer_init(&editor->buffer); }
 void editor_deinit(struct Editor *editor) { buffer_deinit(&editor->buffer); }
@@ -79,12 +76,6 @@ void editor_parse_input(struct Editor *editor, char character) {
     } else {
         editor_replace(editor, character);
     }
-}
-
-int cursor_position_write(const struct CusorPosition *cursor_position, char *buffer,
-                          int max_length) {
-    return snprintf(buffer, max_length, CURSOR_POSITION_TEMPLATE,
-                    cursor_position->row + 1, cursor_position->column + 1);
 }
 
 int editor_write_buffer(const struct Editor *editor, int fd) {
