@@ -1,5 +1,6 @@
 #include "editor.h"
 #include "buffer.h"
+#include "editor_cursor_commands.h"
 #include <stdio.h>
 #include <unistd.h>
 
@@ -14,36 +15,21 @@ struct Row *editor_cursor_row(struct Editor *editor) {
 }
 
 static void editor_command(struct Editor *editor, char character) {
-    struct CusorPosition *cursor_position = &editor->cursor_position;
-
     switch (character) {
         case 'i':
             editor->mode = MODE_REPLACE;
             return;
         case 'h':
-            if (cursor_position->column == 0)
-                break;
-
-            cursor_position->column--;
+            editor_move_cursor_left(editor);
             break;
         case 'l':
-            if (cursor_position->column >=
-                editor_cursor_row(editor)->length - 1)
-                break;
-
-            cursor_position->column++;
+            editor_move_cursor_right(editor);
             break;
         case 'j':
-            if (cursor_position->row + 1 == editor->buffer.row_length)
-                break;
-
-            cursor_position->row++;
+            editor_move_cursor_down(editor);
             break;
         case 'k':
-            if (cursor_position->row == 0)
-                break;
-
-            cursor_position->row--;
+            editor_move_cursor_up(editor);
             break;
     }
 }

@@ -2,14 +2,10 @@
 #define EDITOR_H
 
 #include "buffer.h"
+#include "cursor_position.h"
 
 #define MODE_COMMAND 0
 #define MODE_REPLACE 1
-
-struct CusorPosition {
-    int row;
-    int column;
-};
 
 struct Editor {
     int mode;
