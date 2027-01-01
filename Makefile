@@ -20,7 +20,7 @@ build/%.o: src/%.c
 	gcc $(CFLAGS) -c $< -o $@
 
 # Run main program
-run: build/viclone
+run: build
 	build/viclone
 
 # Tests
