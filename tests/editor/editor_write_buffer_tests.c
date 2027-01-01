@@ -28,7 +28,7 @@ static void teardown() {
     test_editor_destroy();
 }
 
-static void editor_parse_inputs(struct Editor* editor, char* inputs) {
+static void editor_parse_inputs(struct Editor* editor, const char* inputs) {
     int length = strlen(inputs);
 
     for (int i=0; i<length; i++)
@@ -44,11 +44,36 @@ static int subject() {
     return buffer_size;
 }
 
-static int compare_buffer(char *actual, char* expected, int buffer_size) {
+static int compare_buffer(const char *actual, const char* expected, int buffer_size) {
     return memcmp(actual, expected, buffer_size) == 0;
 }
 
-Test(editor_write_buffer_one_character, tmp, .init = setup,
+// Used for debugging
+//
+// static void print_char_escaped(char c) {
+//     switch(c) {
+//         case '\x1b':
+//             printf("\\x1b");
+//             break;
+//         case '\n':
+//             printf("\\n");
+//             break;
+//         case '\0':
+//             printf("\\0");
+//             break;
+//         default:
+//             putchar(c);
+//     }
+// }
+
+// Print the str to STDOUT escaping special characters like \n an \0.
+// static void print_escape_term(char *str, size_t size) {
+//     for(int i=0; i < (int)size; i++) {
+//         print_char_escaped(str[i]);
+//     }
+// }
+
+Test(editor_write_buffer, one_character, .init = setup,
      .fini = teardown) {
     // Setup
     editor_parse_input(test_editor, 'A');
@@ -60,11 +85,11 @@ Test(editor_write_buffer_one_character, tmp, .init = setup,
     char fd_contents[buffer_size];
     read(test_fd, fd_contents, buffer_size);
 
-    char *expected = "A\n\0\x1b[2;1H";
+    char *expected = "A\n\0\x1b[1;2H";
     cr_assert(compare_buffer(fd_contents, expected, buffer_size), "Buffer contents do not match.");
 }
 
-Test(editor_write_buffer_multiple_characters, tmp, .init = setup,
+Test(editor_write_buffer, multiple_characters, .init = setup,
      .fini = teardown) {
     // Setup
     editor_parse_inputs(test_editor, "ABC");
@@ -76,11 +101,11 @@ Test(editor_write_buffer_multiple_characters, tmp, .init = setup,
     char fd_contents[buffer_size];
     read(test_fd, fd_contents, buffer_size);
 
-    char *expected = "ABC\n\0\x1b[4;1H";
+    char expected[] = "ABC\n\0\x1b[1;4H";
     cr_assert(compare_buffer(fd_contents, expected, buffer_size), "Buffer contents do not match.");
 }
 
-Test(editor_write_buffer_newline, tmp, .init = setup,
+Test(editor_write_buffer, newline, .init = setup,
      .fini = teardown) {
     // Setup
     editor_parse_inputs(test_editor, "AB\nC");
@@ -96,7 +121,7 @@ Test(editor_write_buffer_newline, tmp, .init = setup,
     cr_assert(compare_buffer(fd_contents, expected, buffer_size), "Buffer contents do not match.");
 }
 
-Test(editor_write_buffer_multiple_newlines, tmp, .init = setup,
+Test(editor_write_buffer, multiple_newlines, .init = setup,
      .fini = teardown) {
     // Setup
     editor_parse_inputs(test_editor, "AB\nC\nD\nE");
