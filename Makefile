@@ -2,7 +2,7 @@ CFLAGS = -Wall -Wextra -Werror -fsanitize=address -g -Isrc
 SRCS = $(shell find src -name '*.c')
 OBJS = $(patsubst src/%.c, build/%.o, $(SRCS))
 
-TEST_SRCS = $(wildcard tests/*.c tests/*/*.c tests/*/*/*.c)
+TEST_SRCS = $(shell find tests -name '*.c')
 TEST_OBJS = $(filter-out src/main.c build/main.o, $(OBJS))
 
 .DEFAULT_GOAL := build
